@@ -2,6 +2,8 @@ package com.seha.springmvc;
 
 import com.seha.springmvc.models.CollegeStudent;
 import com.seha.springmvc.models.GradebookCollegeStudent;
+import com.seha.springmvc.models.MathGrade;
+import com.seha.springmvc.repository.MathGradesDao;
 import com.seha.springmvc.repository.StudentDao;
 import com.seha.springmvc.service.StudentAndGradeService;
 import org.junit.jupiter.api.*;
@@ -29,6 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 
 @TestPropertySource("/application.properties")
@@ -54,6 +57,8 @@ public class GradeBookControllerTest {
     @Autowired
     StudentAndGradeService studentService ;
 
+    @Autowired
+    MathGradesDao mathGradesDao;
 
 
     @BeforeAll
@@ -169,7 +174,6 @@ public class GradeBookControllerTest {
         assertNotNull(studentToVerify , "student is not in db");
     }
 
-
     @Test
     public void deleteStudentHttpRequest() throws Exception{
 
@@ -263,7 +267,6 @@ public class GradeBookControllerTest {
         assertEquals(2, student.getStudentGrades().getMathGradeResults().size());
     }
 
-
     @Test
     public void createAValidGradeHttpRequestStudentDoesNotExistEmptyResponse() throws Exception{
 
@@ -282,8 +285,6 @@ public class GradeBookControllerTest {
         ModelAndViewAssert.assertViewName(mav, "error");
     }
 
-
-
     @Test
     public void createANonValidGradeHttpRequestGradeTypeDoesNotExistEmptyResponse() throws Exception{
         MvcResult mvcResult = mockMvc.perform(post("/grades")
@@ -299,6 +300,27 @@ public class GradeBookControllerTest {
 
         Assertions.assertNotNull(mav);
         ModelAndViewAssert.assertViewName(mav, "error");
+    }
+
+    @Test
+    public void deleteAValidGradeHttpRequest() throws Exception {
+
+        Optional<MathGrade> mathGrade = mathGradesDao.findById(1);
+        assertTrue(mathGrade.isPresent());
+
+        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
+                        .get("/grades/{id}/{gradeType}",0,"math"))
+                            .andExpect(status().isOk())
+                            .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "studentInformation");
+
+        mathGrade = mathGradesDao.findById(1);
+
+        assertTrue(mathGrade.isEmpty());
     }
 
 }
