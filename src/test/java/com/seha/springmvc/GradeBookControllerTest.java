@@ -323,4 +323,39 @@ public class GradeBookControllerTest {
         assertTrue(mathGrade.isEmpty());
     }
 
+    @Test
+    public void deleteAValidGradeHttpRequestStudentIdDoesNotExistEmptyResponse() throws Exception {
+
+        Optional<MathGrade> mathGrade = mathGradesDao.findById(2);
+        assertTrue(mathGrade.isEmpty());
+
+        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
+                        .get("/grades/{id}/{gradeType}",2,"math"))
+                        .andExpect(status().isOk()).andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "error");
+
+    }
+
+    @Test
+    public void deleteANonValidGradeHttpRequest() throws Exception {
+
+        Optional<MathGrade> mathGrade = mathGradesDao.findById(1);
+        assertTrue(mathGrade.isPresent());
+
+        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
+                        .get("/grades/{id}/{gradeType}",1,"music"))
+                        .andExpect(status().isOk()).andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "error");
+
+    }
+
+
 }
