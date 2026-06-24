@@ -264,4 +264,41 @@ public class GradeBookControllerTest {
     }
 
 
+    @Test
+    public void createAValidGradeHttpRequestStudentDoesNotExistEmptyResponse() throws Exception{
+
+        MvcResult mvcResult = mockMvc.perform(post("/grades")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .param("grade", "18.0")
+                        .param("gradeType", "math")
+                        .param("studentId", "0")
+                )
+                .andExpect(status().isOk())
+                .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "error");
+    }
+
+
+
+    @Test
+    public void createANonValidGradeHttpRequestGradeTypeDoesNotExistEmptyResponse() throws Exception{
+        MvcResult mvcResult = mockMvc.perform(post("/grades")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .param("grade", "18.0")
+                        .param("gradeType", "music")
+                        .param("studentId", "1")
+                )
+                .andExpect(status().isOk())
+                .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "error");
+    }
+
 }
