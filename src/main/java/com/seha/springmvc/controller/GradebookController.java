@@ -102,4 +102,63 @@ public class GradebookController {
 		return "studentInformation";
 	}
 
+	@PostMapping(value = "/grades")
+	public String createGrade(@RequestParam("grade") double grade,
+	                          @RequestParam("gradeType") String gradeType,
+	                          @RequestParam("studentId") int studentId,
+							  Model model)
+	{
+		if(!studentService.checkIfStudentIsNull(studentId)){
+			return "error";
+		}
+
+		boolean success = studentService.createGrade(grade,studentId,gradeType);
+
+		if (!success){
+			return "error";
+		}
+
+
+		double mathAverage = 0.0;
+		double scienceAverage = 0.0;
+		double historyAverage = 0.0;
+
+		GradebookCollegeStudent studentEntity = studentService.studentInformation(studentId);
+
+		model.addAttribute("student", studentEntity);
+
+		if (!studentEntity.getStudentGrades().getMathGradeResults().isEmpty()) {
+			mathAverage = studentEntity.getStudentGrades()
+					.findGradePointAverage(studentEntity.getStudentGrades().getMathGradeResults());
+			model.addAttribute("mathAverage", mathAverage);
+		} else {
+			model.addAttribute("mathAverage", "N/A");
+		}
+
+		if (!studentEntity.getStudentGrades().getScienceGradeResults().isEmpty()) {
+			scienceAverage = studentEntity.getStudentGrades()
+					.findGradePointAverage(studentEntity.getStudentGrades().getScienceGradeResults());
+			model.addAttribute("scienceAverage", scienceAverage);
+		} else {
+			model.addAttribute("scienceAverage", "N/A");
+		}
+
+		if (!studentEntity.getStudentGrades().getHistoryGradeResults().isEmpty()) {
+			historyAverage = studentEntity.getStudentGrades()
+					.findGradePointAverage(studentEntity.getStudentGrades().getHistoryGradeResults());
+			model.addAttribute("historyAverage", historyAverage);
+		} else {
+			model.addAttribute("historyAverage", "N/A");
+		}
+
+		return "studentInformation";
+	}
+
+
+
+
+
+
+
+
 }
