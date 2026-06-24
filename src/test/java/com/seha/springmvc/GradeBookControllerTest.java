@@ -309,7 +309,7 @@ public class GradeBookControllerTest {
         assertTrue(mathGrade.isPresent());
 
         MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
-                        .get("/grades/{id}/{gradeType}",0,"math"))
+                        .get("/grades/{id}/{gradeType}",1,"math"))
                             .andExpect(status().isOk())
                             .andReturn();
 
