@@ -10,6 +10,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -210,4 +211,41 @@ public class StudentAndGradeService {
                 studentGrades
         );
     }
+
+    public void configureStudentInformationModel(int id, Model model){
+
+        double mathAverage = 0.0;
+        double scienceAverage = 0.0;
+        double historyAverage = 0.0;
+
+        GradebookCollegeStudent studentEntity = studentInformation(id);
+
+        model.addAttribute("student", studentEntity);
+
+        if (!studentEntity.getStudentGrades().getMathGradeResults().isEmpty()) {
+            mathAverage = studentEntity.getStudentGrades()
+                    .findGradePointAverage(studentEntity.getStudentGrades().getMathGradeResults());
+            model.addAttribute("mathAverage", mathAverage);
+        } else {
+            model.addAttribute("mathAverage", "N/A");
+        }
+
+        if (!studentEntity.getStudentGrades().getScienceGradeResults().isEmpty()) {
+            scienceAverage = studentEntity.getStudentGrades()
+                    .findGradePointAverage(studentEntity.getStudentGrades().getScienceGradeResults());
+            model.addAttribute("scienceAverage", scienceAverage);
+        } else {
+            model.addAttribute("scienceAverage", "N/A");
+        }
+
+        if (!studentEntity.getStudentGrades().getHistoryGradeResults().isEmpty()) {
+            historyAverage = studentEntity.getStudentGrades()
+                    .findGradePointAverage(studentEntity.getStudentGrades().getHistoryGradeResults());
+            model.addAttribute("historyAverage", historyAverage);
+        } else {
+            model.addAttribute("historyAverage", "N/A");
+        }
+    }
+
+
 }

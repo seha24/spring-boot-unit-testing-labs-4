@@ -14,7 +14,6 @@ public class GradebookController {
 	@Autowired
 	private Gradebook gradebook;
 
-
 	@Autowired
 	private StudentAndGradeService studentService;
 
@@ -63,10 +62,6 @@ public class GradebookController {
 	@GetMapping("/studentInformation/{id}")
 		public String studentInformation(@PathVariable int id, Model model) {
 
-		double mathAverage = 0.0;
-		double scienceAverage = 0.0;
-		double historyAverage = 0.0;
-
 		if(!studentService.checkIfStudentIsNull(id)){
 			return "error";
 		}
@@ -75,29 +70,7 @@ public class GradebookController {
 
 		model.addAttribute("student", studentEntity);
 
-		if (!studentEntity.getStudentGrades().getMathGradeResults().isEmpty()) {
-			mathAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getMathGradeResults());
-			model.addAttribute("mathAverage", mathAverage);
-		} else {
-			model.addAttribute("mathAverage", "N/A");
-		}
-
-		if (!studentEntity.getStudentGrades().getScienceGradeResults().isEmpty()) {
-			scienceAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getScienceGradeResults());
-			model.addAttribute("scienceAverage", scienceAverage);
-		} else {
-			model.addAttribute("scienceAverage", "N/A");
-		}
-
-		if (!studentEntity.getStudentGrades().getHistoryGradeResults().isEmpty()) {
-			historyAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getHistoryGradeResults());
-			model.addAttribute("historyAverage", historyAverage);
-		} else {
-			model.addAttribute("historyAverage", "N/A");
-		}
+		studentService.configureStudentInformationModel(id,model);
 
 		return "studentInformation";
 	}
@@ -118,47 +91,10 @@ public class GradebookController {
 			return "error";
 		}
 
-
-		double mathAverage = 0.0;
-		double scienceAverage = 0.0;
-		double historyAverage = 0.0;
-
-		GradebookCollegeStudent studentEntity = studentService.studentInformation(studentId);
-
-		model.addAttribute("student", studentEntity);
-
-		if (!studentEntity.getStudentGrades().getMathGradeResults().isEmpty()) {
-			mathAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getMathGradeResults());
-			model.addAttribute("mathAverage", mathAverage);
-		} else {
-			model.addAttribute("mathAverage", "N/A");
-		}
-
-		if (!studentEntity.getStudentGrades().getScienceGradeResults().isEmpty()) {
-			scienceAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getScienceGradeResults());
-			model.addAttribute("scienceAverage", scienceAverage);
-		} else {
-			model.addAttribute("scienceAverage", "N/A");
-		}
-
-		if (!studentEntity.getStudentGrades().getHistoryGradeResults().isEmpty()) {
-			historyAverage = studentEntity.getStudentGrades()
-					.findGradePointAverage(studentEntity.getStudentGrades().getHistoryGradeResults());
-			model.addAttribute("historyAverage", historyAverage);
-		} else {
-			model.addAttribute("historyAverage", "N/A");
-		}
+		studentService.configureStudentInformationModel(studentId,model);
 
 		return "studentInformation";
 	}
-
-
-
-
-
-
 
 
 }
