@@ -98,8 +98,8 @@ public class GradebookController {
 
 	@GetMapping("/grades/{id}/{gradeType}")
 	public String deleteGrade(@PathVariable int id,
-							@PathVariable String gradeType,
-							Model model
+							  @PathVariable String gradeType,
+							  Model model
 	)
 	{
 		int studentId = studentService.deleteGrade(id, gradeType);

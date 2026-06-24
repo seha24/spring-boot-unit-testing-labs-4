@@ -148,7 +148,7 @@ public class StudentAndGradeService {
                 return studentId;   //0
             }
 
-            studentId = mathGrade.get().getId();
+            studentId = mathGrade.get().getStudentId();
             mathGradesDao.deleteById(gradeId);
         }
 
@@ -159,7 +159,7 @@ public class StudentAndGradeService {
                 return studentId;   //0
             }
 
-            studentId = scienceGrade.get().getId();
+            studentId = scienceGrade.get().getStudentId();
             scienceGradesDao.deleteById(gradeId);
         }
 
@@ -170,7 +170,7 @@ public class StudentAndGradeService {
                 return studentId;   //0
             }
 
-            studentId = historyGrade.get().getId();
+            studentId = historyGrade.get().getStudentId();
             historyGradesDao.deleteById(gradeId);
         }
 
@@ -212,38 +212,33 @@ public class StudentAndGradeService {
         );
     }
 
-    public void configureStudentInformationModel(int id, Model model){
-
-        double mathAverage = 0.0;
-        double scienceAverage = 0.0;
-        double historyAverage = 0.0;
+    public void configureStudentInformationModel(int id, Model m) {
 
         GradebookCollegeStudent studentEntity = studentInformation(id);
 
-        model.addAttribute("student", studentEntity);
-
-        if (!studentEntity.getStudentGrades().getMathGradeResults().isEmpty()) {
-            mathAverage = studentEntity.getStudentGrades()
-                    .findGradePointAverage(studentEntity.getStudentGrades().getMathGradeResults());
-            model.addAttribute("mathAverage", mathAverage);
+        m.addAttribute("student", studentEntity);
+        if (studentEntity.getStudentGrades().getMathGradeResults().size() > 0) {
+            m.addAttribute("mathAverage", studentEntity.getStudentGrades().findGradePointAverage(
+                    studentEntity.getStudentGrades().getMathGradeResults()
+            ));
         } else {
-            model.addAttribute("mathAverage", "N/A");
+            m.addAttribute("mathAverage", "N/A");
         }
 
-        if (!studentEntity.getStudentGrades().getScienceGradeResults().isEmpty()) {
-            scienceAverage = studentEntity.getStudentGrades()
-                    .findGradePointAverage(studentEntity.getStudentGrades().getScienceGradeResults());
-            model.addAttribute("scienceAverage", scienceAverage);
+        if (studentEntity.getStudentGrades().getScienceGradeResults().size() > 0) {
+            m.addAttribute("scienceAverage", studentEntity.getStudentGrades().findGradePointAverage(
+                    studentEntity.getStudentGrades().getScienceGradeResults()
+            ));
         } else {
-            model.addAttribute("scienceAverage", "N/A");
+            m.addAttribute("scienceAverage", "N/A");
         }
 
-        if (!studentEntity.getStudentGrades().getHistoryGradeResults().isEmpty()) {
-            historyAverage = studentEntity.getStudentGrades()
-                    .findGradePointAverage(studentEntity.getStudentGrades().getHistoryGradeResults());
-            model.addAttribute("historyAverage", historyAverage);
+        if (studentEntity.getStudentGrades().getHistoryGradeResults().size() > 0) {
+            m.addAttribute("historyAverage", studentEntity.getStudentGrades().findGradePointAverage(
+                    studentEntity.getStudentGrades().getHistoryGradeResults()
+            ));
         } else {
-            model.addAttribute("historyAverage", "N/A");
+            m.addAttribute("historyAverage", "N/A");
         }
     }
 
